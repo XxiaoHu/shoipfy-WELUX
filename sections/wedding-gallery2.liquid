@@ -1,0 +1,234 @@
+{%- comment -%}
+  Section: Three Image Gallery (Multi-Use, Independent Data)
+  描述：支持在同一页面多次使用，每组图片独立配置，保留原有布局
+{%- endcomment -%}
+
+<div class="photo-trio-gallery-multi">
+  {% for block in section.blocks %}
+    <section class="section photo-gallery" style="padding: 80px 20px;">
+      <div class="three-image-grid" style="
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+      ">
+
+        <!-- Image 1 -->
+        <div class="animated-image-item" style="
+          flex: 1;
+          height: 500px;
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+          opacity: 1;
+          transform: translateY(0);
+          transition: all 0.8s ease;
+        " data-animate-on-scroll {{ block.shopify_attributes }}>
+          <img 
+            src="{{ block.settings.image_1 | img_url: '800x', crop: 'center' }}" 
+            alt="{{ block.settings.alt_1 }}" 
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              transition: transform 0.4s ease;
+            "
+            loading="lazy">
+        </div>
+
+        <!-- Image 2 -->
+        <div class="animated-image-item" style="
+          flex: 1;
+          height: 500px;
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+          opacity: 1;
+          transform: translateY(0);
+          transition: all 0.8s ease;
+        " data-animate-on-scroll {{ block.shopify_attributes }}>
+          <img 
+            src="{{ block.settings.image_2 | img_url: '800x', crop: 'center' }}" 
+            alt="{{ block.settings.alt_2 }}" 
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              transition: transform 0.4s ease;
+            "
+            loading="lazy">
+        </div>
+
+        <!-- Image 3 -->
+        <div class="animated-image-item" style="
+          flex: 1;
+          height: 500px;
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+          opacity: 1;
+          transform: translateY(0);
+          transition: all 0.8s ease;
+        " data-animate-on-scroll {{ block.shopify_attributes }}>
+          <img 
+            src="{{ block.settings.image_3 | img_url: '800x', crop: 'center' }}" 
+            alt="{{ block.settings.alt_3 }}" 
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              transition: transform 0.4s ease;
+            "
+            loading="lazy">
+        </div>
+
+      </div>
+    </section>
+  {% endfor %}
+</div>
+
+<!-- Hover & Responsive Styles -->
+<style>
+  /* Hover effect: scale up + shadow */
+  .animated-image-item:hover {
+    transform: translateY(0) scale(1.03) !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25) !important;
+    z-index: 2;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .animated-image-item:hover img {
+    transform: scale(1.05);
+    transition: transform 0.4s ease;
+  }
+
+  /* Only show hover on desktop */
+  @media (hover: hover) and (pointer: fine) {
+    .animated-image-item {
+      cursor: pointer;
+    }
+  }
+
+  /* Responsive Styles */
+  @media (max-width: 768px) {
+    .three-image-grid {
+      flex-direction: column;
+      align-items: center;
+    }
+    .animated-image-item {
+      width: 100%;
+      max-width: 400px;
+      height: 300px !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .photo-gallery {
+      padding: 60px 16px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const isPreview = !!window.Shopify && window.Shopify.designMode;
+    const items = document.querySelectorAll('.animated-image-item');
+
+    // 预览模式：直接显示（避免空白）
+    if (isPreview) {
+      items.forEach(item => {
+        item.style.opacity = 1;
+        item.style.transform = 'translateY(0)';
+      });
+    } else {
+      // 正式访问：滚动入场动画
+      items.forEach((item, index) => {
+        item.style.opacity = 0;
+        item.style.transform = 'translateY(40px)';
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry, idx) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => {
+                entry.target.style.opacity = 1;
+                entry.target.style.transform = 'translateY(0)';
+              }, idx * 100);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.1,
+          rootMargin: "0px 0px -50px 0px"
+        }
+      );
+
+      items.forEach(item => observer.observe(item));
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Three Image Gallery",
+  "tag": "section",
+  "class": "photo-gallery-trio-multi",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "trio_gallery",
+      "name": "三图相册组",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "图片 1",
+          "info": "推荐尺寸：800x500 或更高"
+        },
+        {
+          "type": "text",
+          "id": "alt_1",
+          "label": "图片 1 的 alt 文字",
+          "default": "Gallery Image 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "图片 2"
+        },
+        {
+          "type": "text",
+          "id": "alt_2",
+          "label": "图片 2 的 alt 文字",
+          "default": "Gallery Image 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "图片 3"
+        },
+        {
+          "type": "text",
+          "id": "alt_3",
+          "label": "图片 3 的 alt 文字",
+          "default": "Gallery Image 3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ImageRelation: Three Image Gallery",
+      "category": "Gallery",
+      "blocks": [
+        {
+          "type": "trio_gallery"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

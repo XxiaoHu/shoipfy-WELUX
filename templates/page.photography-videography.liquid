@@ -1,0 +1,110 @@
+<div class="welux-photography" style="font-family: 'Helvetica Neue', Arial, sans-serif;">
+
+  <!-- Header -->
+  <header class="page-header" style="text-align: center; padding: 60px 20px 60px;">
+    <h1 style="font-size: 4.2rem; font-weight: 300; letter-spacing: -1px; color: #000; margin: 0; line-height: 1.1;">
+      Photography & Videography
+    </h1>
+    <p style="font-size: 1.5rem; color: #555; margin-top: 16px;">
+      Welux Studio | Melbourne
+    </p>
+  </header>
+
+
+  <!-- Service Description -->
+  <section class="section description" style="padding: 60px 20px; max-width: 960px; margin: 0 auto; line-height: 2.0; color: #111; text-align: center;">
+    <p style="font-size: 1.8rem; font-weight: 300; margin: 0 0 30px; color: #000;">
+      At Welux Studio, our photographers and videographers each bring their own distinctive style, allowing us to capture a wide range of events and moments—from large-scale celebrations and weddings to family portraits, personal shoots, and brand projects.
+    </p>
+    <p style="font-size: 1.4rem; font-weight: 300; color: #222;">
+      We place great emphasis on understanding our clients’ vision, listening carefully to their needs, and ensuring a seamless experience throughout the pre-shoot consultation, the shooting process, and post-production.
+    </p>
+    <p style="font-size: 1.4rem; font-weight: 300; color: #222; margin-top: 20px;">
+      Our goal is to deliver images and videos that not only meet but exceed client expectations, preserving memories with professionalism and creativity.
+    </p>
+  </section>
+
+  {% section 'wedding-gallery2' %}
+
+
+  <!-- Animation Script (Scroll In) -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const items = document.querySelectorAll('.animated-image-item');
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => {
+                entry.target.style.opacity = 1;
+                entry.target.style.transform = 'translateY(0)';
+              }, index * 100);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.1,
+          rootMargin: "0px 0px -50px 0px"
+        }
+      );
+
+      items.forEach(item => observer.observe(item));
+    });
+  </script>
+
+  <!-- Hover Animation Styles -->
+  <style>
+    /* Hover effect: scale up + shadow */
+    .animated-image-item:hover {
+      transform: translateY(0) scale(1.03) !important;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25) !important;
+      z-index: 2;
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .animated-image-item:hover img {
+      transform: scale(1.05);
+      transition: transform 0.4s ease;
+    }
+
+    /* Only show hover on desktop */
+    @media (hover: hover) and (pointer: fine) {
+      .animated-image-item {
+        cursor: pointer;
+      }
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      .three-image-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+      .animated-image-item {
+        width: 100%;
+        max-width: 400px;
+        height: 300px !important;
+      }
+      .page-header h1 {
+        font-size: 3.2rem;
+      }
+      .description p {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-header,
+      .photo-gallery,
+      .cta {
+        padding: 60px 16px;
+      }
+      .cta h2 {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+</div>
+

@@ -1,0 +1,114 @@
+<footer class="welux-footer" style="
+  background: #fff;
+  color: #111;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  padding: 20px 20px 20px;
+  border-top: 1px solid #eee;
+">
+
+  <div class="footer-container" style="
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    line-height: 1.8;
+  ">
+
+    <!-- Company Name -->
+    <h3 style="
+      font-size: 1.8rem;
+      font-weight: 300;
+      margin: 0 0 8px;
+      color: #000;
+    ">
+      {{ section.settings.company_name }}
+    </h3>
+
+    <!-- Address -->
+    <p style="
+      font-size: 1.1rem;
+      color: #555;
+      margin: 0 0 8px;
+      max-width: 500px;
+    ">
+      {{ section.settings.address }}
+    </p>
+
+    <!-- Contact Info -->
+    <div class="footer-contact" style="
+      font-size: 1.1rem;
+      color: #444;
+      margin: 0;
+    ">
+
+      <!-- Email -->
+      <p style="margin: 0px 0;">
+        <a
+          href="mailto:{{ section.settings.email }}"
+          style="
+          color: #444;
+          text-decoration: none;
+          border-bottom: 1px solid #ddd;
+          transition: border-color 0.3s;
+        "
+          onmouseover="this.style.borderColor='#111'"
+          onmouseout="this.style.borderColor='#ddd'">
+          {{ section.settings.email }}
+        </a>
+      </p>
+    </div>
+
+    <!-- Copyright -->
+    <p style="
+      font-size: 0.95rem;
+      color: #888;
+      margin-top: 12px;
+    ">
+      &copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright_text }}. All rights reserved.
+    </p>
+
+  </div>
+
+</footer>
+
+{% schema %}
+{
+  "name": "Footer - Welux Studio",
+  "tag": "section",
+  "class": "welux-footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "company_name",
+      "label": "公司名称",
+      "default": "Welux Studio"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "地址",
+      "default": "Melbourne, Australia"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "联系邮箱",
+      "default": "info@weluxstudio.com.au"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "版权持有者名称",
+      "default": "Welux Studio"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Welux Studio - Footer",
+      "category": "Footer"
+    }
+  ]
+}
+{% endschema %}

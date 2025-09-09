@@ -1,0 +1,104 @@
+{% assign animation_class = section.settings.animation_type %}
+{{ section.id }}
+
+
+<section class="artwork-gallery" id="artwork-gallery-{{ section_id }}">
+  <div class="artwork-container">
+    {% for block in section.blocks %}
+      <div class="artwork-item" data-block-id="{{ block.id }}">
+        {% if block.settings.image %}
+          {{ block.settings.image | img_url: '1024x', crop: 'center' | img_tag: '', 'artwork-image' }}
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  #artwork-gallery-{{ section_id }} {
+    padding: 80px 20px;
+    background-color: {{ section.settings.bg_color }};
+    overflow: hidden;
+  }
+
+  .artwork-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .artwork-item {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    width: 100%;
+    max-width: 800px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+
+  .artwork-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .artwork-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('#artwork-gallery-{{ section_id }} .artwork-item').forEach(item => {
+      observer.observe(item);
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "艺术照画廊",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "背景颜色",
+      "default": "#f9f9f9"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "艺术图片",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "上传艺术照"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "艺术照画廊",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

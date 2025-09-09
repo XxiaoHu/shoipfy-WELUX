@@ -1,0 +1,96 @@
+<!-- Image Group: 3 Images Horizontal with Animation -->
+<section class="image-group-animated" style="padding: 80px 20px;">
+  <div class="three-image-grid" style="
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  ">
+
+    <!-- Image 1 -->
+    <div class="animated-image-item" style="
+      flex: 1;
+      height: 500px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    " data-animate-on-scroll>
+      <img src="{{ 'trio-1.jpg' | asset_url }}" alt="Makeup Artistry" style="
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      ">
+    </div>
+
+    <!-- Image 2 -->
+    <div class="animated-image-item" style="
+      flex: 1;
+      height: 500px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      transition-delay: 0.1s;
+    " data-animate-on-scroll>
+      <img src="{{ 'trio-2.jpg' | asset_url }}" alt="Portrait Photography" style="
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      ">
+    </div>
+
+    <!-- Image 3 -->
+    <div class="animated-image-item" style="
+      flex: 1;
+      height: 500px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      transition-delay: 0.2s;
+    " data-animate-on-scroll>
+      <img src="{{ 'trio-3.jpg' | asset_url }}" alt="Editorial Look" style="
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      ">
+    </div>
+
+  </div>
+</section>
+
+<!-- 动画脚本：滚动进入时播放 -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const items = document.querySelectorAll('.animated-image-item');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            // 添加延迟，制造逐个出现效果
+            setTimeout(() => {
+              entry.target.style.opacity = 1;
+              entry.target.style.transform = 'translateY(0)';
+            }, index * 100); // 每张图延迟 100ms
+            observer.unobserve(entry.target); // 只触发一次
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+      }
+    );
+
+    items.forEach(item => observer.observe(item));
+  });
+</script>

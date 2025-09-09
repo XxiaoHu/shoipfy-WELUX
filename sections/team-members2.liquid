@@ -1,0 +1,210 @@
+{%- comment -%}
+  Section: Team Member Grid (Fully Configurable)
+  描述：团队成员展示 section，支持后台自由添加成员，每成员独立配置
+{%- endcomment -%}
+
+{%- assign section_title = section.settings.section_title | default: 'Team' -%}
+
+<div class="team-section2">
+  <h2 style="margin-bottom: 4rem;">{{ section_title }}</h2>
+
+  <div class="members">
+    {% for block in section.blocks %}
+      <div class="member-card" {{ block.shopify_attributes }}>
+        <div class="member-image">
+          <img 
+            src="{{ block.settings.avatar | img_url: '300x', crop: 'face' }}" 
+            alt="{{ block.settings.name }}"
+            style="width:150px;height:150px;border-radius:50%;object-fit:cover;">
+        </div>
+        <h3>{{ block.settings.name }}</h3>
+        <p class="member-title">{{ block.settings.title }}</p>
+        <div class="member-bio">
+          {% if block.settings.bio != blank %}
+            <p>{{ block.settings.bio }}</p>
+          {% else %}
+            <p>Specializes in {{ block.settings.title | downcase }} with {{ forloop.index | plus: 2 }} years experience</p>
+          {% endif %}
+        </div>
+        <div class="member-works">
+          <h4>Featured Works</h4>
+          <div class="work-gallery">
+            {% if block.settings.work_1 %}
+              <img 
+                src="{{ block.settings.work_1 | img_url: '150x', crop: 'center' }}" 
+                alt="Work 1" 
+                style="width:100px;height:100px;object-fit:cover;border-radius:4px;">
+            {% endif %}
+            {% if block.settings.work_2 %}
+              <img 
+                src="{{ block.settings.work_2 | img_url: '150x', crop: 'center' }}" 
+                alt="Work 2" 
+                style="width:100px;height:100px;object-fit:cover;border-radius:4px;">
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .team-section2 {
+    margin-bottom: 4rem;
+    text-align: center;
+  }
+
+  .team-section2 h2 {
+    font-weight: 400;
+    margin-bottom: 1rem;
+    font-size: 2.2rem;
+    color: #111;
+  }
+
+  .team-section2 p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 2rem;
+  }
+
+  .members {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+  }
+
+  .member-card {
+    background: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 8px;
+    flex: 1 1 calc(33.333% - 2rem);
+    min-width: 300px;
+    max-width: 350px;
+    box-sizing: border-box;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .member-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+
+  .member-card h3 {
+    color: #333;
+    font-size: 1.8rem;
+    margin: 1rem 0 0.5rem;
+  }
+
+  .member-title {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 1rem;
+  }
+
+  .member-bio p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  .work-gallery {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  .work-gallery img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+  }
+
+  .work-gallery img:hover {
+    transform: scale(1.05);
+  }
+
+  /* 响应式适配 */
+  @media (max-width: 768px) {
+    .team-section2 h2 {
+      font-size: 2rem;
+    }
+    .member-card {
+      flex: 1 1 100%;
+      max-width: 100%;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Team Members",
+  "tag": "section",
+  "class": "team-member-grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "主标题",
+      "default": "Team"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "member",
+      "name": "{{ block.settings.name }}",
+      "limit": 20,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "头像"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "姓名",
+          "default": "Emma Chen"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "职位",
+          "default": "Senior Artist"
+        },
+        {
+          "type": "textarea",
+          "id": "bio",
+          "label": "个人简介（留空则自动生成）",
+          "placeholder": "例如：专注于婚礼摄影，拥有8年经验"
+        },
+        {
+          "type": "image_picker",
+          "id": "work_1",
+          "label": "代表作 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "work_2",
+          "label": "代表作 2"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ImageRelation: Team Members",
+      "category": "Team",
+      "blocks": [
+        { "type": "member" },
+        { "type": "member" },
+        { "type": "member" }
+      ]
+    }
+  ]
+}
+{% endschema %}

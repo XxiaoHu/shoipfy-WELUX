@@ -1,0 +1,182 @@
+{%- comment -%}
+  Section: Pricing Packages (Dynamic Blocks)
+  描述：支持动态添加/删除套餐卡片，每张独立配置
+{%- endcomment -%}
+
+{%- assign section_title = section.settings.section_title | default: 'Packages' -%}
+{%- assign bg_color = section.settings.bg_color | default: '#ffffff' -%}
+{%- assign text_color = section.settings.text_color | default: '#333333' -%}
+{%- assign accent_color = section.settings.accent_color | default: '#000000' -%}
+
+<div class="pricing-packages-section">
+  <h2 class="pricing-title">{{ section_title }}</h2>
+
+  <div class="packages-grid">
+    {% for block in section.blocks %}
+      <div class="package" {{ block.shopify_attributes }}>
+        <h3>{{ block.settings.title }}: {{ block.settings.price }}</h3>
+        <ul>
+          {%- assign items = block.settings.features | split: ';' -%}
+          {%- for item in items -%}
+            <li>{{ item | strip }}</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .pricing-packages-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: {{ bg_color }};
+    color: {{ text_color }};
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .pricing-title {
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: {{ accent_color }};
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+
+  .packages-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+    text-align: left;
+  }
+
+  .package {
+    background: #f9f9f9;
+    padding: 1.8rem;
+    border-radius: 8px;
+    flex: 1 1 calc(33.333% - 1.5rem);
+    min-width: 280px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .package:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .package h3 {
+    color: {{ accent_color }};
+    margin-top: 0;
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+    text-align: center;
+    font-weight: 400;
+  }
+
+  .package ul {
+    padding-left: 1.5rem;
+    line-height: 1.6;
+    color: {{ text_color }};
+  }
+
+  .package li {
+    margin-bottom: 0.6rem;
+  }
+
+  /* 响应式适配 */
+  @media (max-width: 768px) {
+    .pricing-packages-section {
+      padding: 1.5rem;
+    }
+    .pricing-title {
+      font-size: 2rem;
+    }
+    .package {
+      flex: 1 1 100%;
+      padding: 1.5rem;
+    }
+    .package h3 {
+      font-size: 1.6rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Pricing Packages",
+  "tag": "section",
+  "class": "pricing-packages-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "主标题",
+      "default": "Packages"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "背景颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "文字颜色",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "强调色（标题、价格）",
+      "default": "#000000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "package",
+      "name": "套餐卡片",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "套餐标题",
+          "default": "Basic Package"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "价格",
+          "default": "$2199"
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "功能列表（每项用分号 ; 分隔）",
+          "default": "Service 1;Service 2;Service 3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ImageRelation: Pricing Packages",
+      "category": "Pricing",
+      "blocks": [
+        {
+          "type": "package"
+        },
+        {
+          "type": "package"
+        },
+        {
+          "type": "package"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

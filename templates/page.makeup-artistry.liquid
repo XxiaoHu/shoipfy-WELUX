@@ -1,0 +1,107 @@
+<div class="welux-studio full-page" style="font-family: 'Helvetica Neue', Arial, sans-serif;">
+
+  <!-- Header -->
+  <header class="page-header" style="text-align: center; padding: 60px 20px 60px;">
+    <h1 style="font-size: 4.2rem; font-weight: 300; letter-spacing: -1px; color: #000; margin: 0; line-height: 1.1;">
+      Welux Studio
+    </h1>
+    <p style="font-size: 1.5rem; color: #555; margin-top: 16px;">
+      Melbourne | Makeup · Photography · Cinematography
+    </p>
+  </header>
+  <!-- Philosophy -->
+  <section class="section philosophy" style="padding: 60px 20px; max-width: 960px; margin: 0 auto; line-height: 2.0; color: #111; text-align: center;">
+    <p style="font-size: 1.8rem; font-weight: 300; margin: 0 0 30px; color: #000;">
+      At Welux Studio, our makeup artistry embodies the fusion of Western and Eastern beauty aesthetics—the “<strong style="font-weight: 500;">WE</strong>” in our name reflects this unique philosophy.
+    </p>
+    <p style="font-size: 1.4rem; font-weight: 300; color: #222;">
+      Our makeup artists are professionally trained in both Western and Eastern techniques, allowing us to create versatile, refined, and culturally nuanced looks.
+    </p>
+  </section>
+
+  <!-- Three Images Horizontal with Animation -->
+  {% section 'wedding-gallery' %}
+
+  <!-- Services -->
+  <section class="section services" style="padding: 80px 20px; max-width: 900px; margin: 0 auto; text-align: center; color: #333;">
+    <h2 style="font-size: 2.4rem; font-weight: 300; margin-bottom: 40px; color: #000;">Our Services</h2>
+    <p style="font-size: 1.3rem; line-height: 1.8; color: #222;">
+      Weddings · Celebrations · Portraits · Brand Events · Film & TV · Beauty Pageants<br>
+      From timeless elegance for a bride to a bold statement on stage, we tailor every look to the moment and the individual.
+    </p>
+  </section>
+
+  <!-- CTA -->
+  {% comment %} <section class="section cta" style="padding: 120px 20px; text-align: center;">
+    <h2 style="font-size: 3.0rem; font-weight: 300; color: #111; margin: 0 0 24px;">Ready to Begin?</h2>
+    <p style="font-size: 1.4rem; color: #555; max-width: 700px; margin: 0 auto 36px;">
+      Let’s create something beautiful together.
+    </p>
+    <a href="/contact" style="display: inline-block; padding: 16px 40px; background: #000; color: #fff; text-decoration: none; border-radius: 30px; font-weight: 500; font-size: 1.3rem; transition: background 0.3s;">
+      Book a Consultation
+    </a>
+  </section> {% endcomment %}
+
+  <!-- Animation Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const items = document.querySelectorAll('.animated-image-item');
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => {
+                entry.target.style.opacity = 1;
+                entry.target.style.transform = 'translateY(0)';
+              }, index * 100);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.1,
+          rootMargin: "0px 0px -50px 0px"
+        }
+      );
+
+      items.forEach(item => observer.observe(item));
+    });
+  </script>
+  <!-- Responsive Styles -->
+  <style>
+    @media (max-width: 768px) {
+      .three-image-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+      .animated-image-item {
+        width: 100%;
+        max-width: 400px;
+        height: 300px !important;
+      }
+      .page-header h1 {
+        font-size: 3.2rem;
+      }
+      .philosophy p {
+        font-size: 1.6rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-header {
+        padding: 60px 16px 40px;
+      }
+      .trio-images,
+      .services,
+      .cta {
+        padding: 60px 16px;
+      }
+      .cta h2 {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+
+</div>
+
